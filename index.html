@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- =========================================================
+         DOCUMENT METADATA
+         ========================================================= -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#38205B">
+    <meta
+        name="description"
+        content="You are warmly invited to celebrate the wedding of Emmanuel Benjamin and Peace Friday Gimbiya."
+    >
+    <meta name="author" content="Emmanuel Benjamin & Peace Friday Gimbiya">
+
+    <!-- =========================================================
+         PAGE TITLE
+         ========================================================= -->
+    <title>Emmanuel &amp; Peace | A Celebration of Love</title>
+
+    <!-- =========================================================
+         GOOGLE FONTS
+         Cormorant Garamond: editorial headings
+         Great Vibes: elegant script accents
+         Plus Jakarta Sans: readable body text
+         ========================================================= -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+        rel="stylesheet"
+    >
+
+    <!-- =========================================================
+         BOOTSTRAP 5 CSS (CDN)
+         ========================================================= -->
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+        integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
+        crossorigin="anonymous"
+    >
+
+    <!-- =========================================================
+         CUSTOM CSS3 STYLESHEET
+         ========================================================= -->
+    <link rel="stylesheet" href="./style.css">
+</head>
+
+<body class="locked">
+
+    <!-- =========================================================
+         SCROLL PROGRESS BAR
+         ========================================================= -->
+    <div class="scroll-progress" id="scrollProgress"></div>
+
+    <!-- =========================================================
+         OPENING ENVELOPE / INVITATION ENTRY SCREEN
+         ========================================================= -->
+    <div
+        class="envelope-screen"
+        id="envelopeScreen"
+        role="button"
+        tabindex="0"
+        aria-label="Tap to open the wedding invitation"
+    >
+        <div class="envelope-pattern"></div>
+        <div class="envelope-flap top"></div>
+        <div class="envelope-flap bottom"></div>
+
+        <div class="envelope-content">
+            <div class="eyebrow mb-4">A celebration of love and family</div>
+
+            <div class="wax-seal">
+                E <small class="seal-ampersand">&amp;</small> P
+            </div>
+
+            <p class="envelope-script">A beautiful day awaits you</p>
+            <div class="tap-instruction">TAP ANYWHERE TO OPEN</div>
+        </div>
+    </div>
+
+    <!-- =========================================================
+         FLOATING MUSIC CONTROLS
+         Guests can select one or multiple audio files from a device.
+         ========================================================= -->
+    <div class="music-dock" aria-label="Background music controls">
+        <button
+            class="music-button"
+            id="playButton"
+            type="button"
+            title="Play or pause music"
+            aria-label="Play music"
+        >▶</button>
+
+        <button
+            class="music-button"
+            id="muteButton"
+            type="button"
+            title="Mute or unmute music"
+            aria-label="Mute music"
+        >♫</button>
+
+        <span class="music-track-name" id="trackName">Choose a song</span>
+
+        <label class="music-picker-label" for="audioPicker">
+            ＋ MUSIC
+            <input
+                id="audioPicker"
+                type="file"
+                accept="audio/*"
+                multiple
+            >
+        </label>
+
+        <audio id="backgroundAudio" loop preload="none"></audio>
+    </div>
+
+    <!-- =========================================================
+         MAIN INVITATION CONTENT
+         ========================================================= -->
+    <main>
+
+        <!-- -----------------------------------------------------
+             HERO: COUPLE NAMES, MAIN DATE AND COUNTDOWN
+             ----------------------------------------------------- -->
+        <header class="hero-shell" id="home">
+            <div class="hero-card">
+                <div class="hero-content">
+
+                    <div class="eyebrow mb-4">
+                        Together with their families
+                    </div>
+
+                    <!-- Replace this placeholder with the couple's portrait. -->
+                    <img
+                        class="hero-photo"
+                        src="assets/images/Hero-image.jpeg"
+                        alt="A couple celebrating their wedding"
+                    >
+
+                    <h1 class="hero-names">
+                        <span>Emmanuel Benjamin</span>
+                        <i class="hero-ampersand">&amp;</i>
+                        <span>Peace Friday Gimbiya</span>
+                    </h1>
+
+                    <div class="event-summary">
+                        SATURDAY, 26 DECEMBER 2026
+                        &nbsp;•&nbsp;
+                        KAGORO, KADUNA STATE
+                    </div>
+
+                    <!-- Live countdown to the wedding ceremony. -->
+                    <div
+                        class="countdown"
+                        aria-label="Countdown to the wedding ceremony"
+                    >
+                        <div class="countdown-box">
+                            <span class="countdown-number" id="days">000</span>
+                            <span class="countdown-label">DAYS</span>
+                        </div>
+
+                        <div class="countdown-box">
+                            <span class="countdown-number" id="hours">00</span>
+                            <span class="countdown-label">HOURS</span>
+                        </div>
+
+                        <div class="countdown-box">
+                            <span class="countdown-number" id="minutes">00</span>
+                            <span class="countdown-label">MINUTES</span>
+                        </div>
+
+                        <div class="countdown-box">
+                            <span class="countdown-number" id="seconds">00</span>
+                            <span class="countdown-label">SECONDS</span>
+                        </div>
+                    </div>
+
+                    <p class="hero-tagline">
+                        “Two hearts, two families, one beautiful forever.”
+                    </p>
+
+                    <a
+                        class="scroll-cue"
+                        href="#invitation"
+                        aria-label="Scroll down to the invitation"
+                    >⌄</a>
+
+                </div>
+            </div>
+        </header>
+
+        <!-- -----------------------------------------------------
+             FORMAL INVITATION AND FAMILY ANNOUNCEMENT
+             ----------------------------------------------------- -->
+        <section class="content-section paper-section" id="invitation">
+            <div class="section-inner">
+
+                <div class="floral-emblem" data-reveal>❧ ✦ ❧</div>
+
+                <div class="section-kicker mt-3" data-reveal>
+                    With grateful hearts
+                </div>
+
+                <h2 class="section-title" data-reveal>
+                    The Invitation
+                </h2>
+
+                <div class="gold-rule"></div>
+
+                <p class="body-copy" data-reveal>
+                    With hearts full of gratitude to God and with the
+                    blessings of our families, we joyfully invite you to
+                    witness and celebrate the holy matrimony of our beloved
+                    children.
+                </p>
+
+                <!-- Family names are shown in two responsive editorial cards. -->
+                <div class="family-grid stagger-children" data-reveal="fade-up">
+
+                    <div class="family-card">
+                        <div class="family-label">
+                            The family of the groom
+                        </div>
+
+                        <div class="family-name">
+                            Late Mr. &amp; Mrs.<br>
+                            Emmanuel Yanet David
+                        </div>
+
+                        <div class="family-divider"></div>
+
+                        <p class="family-note">
+                            Cordially invite you to share in this special
+                            celebration of love and family.
+                        </p>
+                    </div>
+
+                    <div class="family-card">
+                        <div class="family-label">
+                            The family of the bride
+                        </div>
+
+                        <div class="family-name">
+                            Mr. &amp; Mrs.<br>
+                            Friday Ahmadu Boo
+                        </div>
+
+                        <div class="family-divider"></div>
+
+                        <p class="family-note">
+                            Cordially invite you to share in this special
+                            celebration of love and family.
+                        </p>
+                    </div>
+
+                </div>
+
+                <p class="script invitation-closing-script mt-4" data-reveal>
+                    Your presence will make our day even more beautiful
+                </p>
+
+            </div>
+        </section>
+
+        <!-- -----------------------------------------------------
+             OUR STORY AND MEMORY PHOTO SLIDER
+             ----------------------------------------------------- -->
+        <section class="content-section story-section" id="story">
+            <div class="section-inner">
+
+                <div class="story-layout">
+
+                    <div data-reveal="zoom-in">
+                        <!-- Replace with a personal couple photograph. -->
+                        <img
+                            class="story-photo"
+                            src="assets/images/body-image.jpeg"
+                            alt="Romantic wedding portrait"
+                        >
+                    </div>
+
+                    <div>
+                        <div class="section-kicker" data-reveal>
+                            A journey written in love
+                        </div>
+
+                        <h2 class="section-title" data-reveal>
+                            Emmanuel &amp; Peace
+                        </h2>
+
+                        <div class="gold-rule ms-0" data-reveal></div>
+
+                        <div class="story-copy">
+                            <p data-reveal="fade-left">
+                                Every beautiful story begins somewhere.
+                                Sometimes it starts with a simple meeting,
+                                a thoughtful conversation, or a moment that
+                                quietly changes everything.
+                            </p>
+
+                            <p data-reveal="fade-left">
+                                Through friendship, understanding, patience
+                                and shared dreams, two hearts have found a
+                                reason to walk through life together.
+                            </p>
+
+                            <p data-reveal="fade-left">
+                                With gratitude to God and surrounded by the
+                                people they love, Emmanuel and Peace are
+                                delighted to begin a new chapter and would
+                                be honoured to celebrate it with you.
+                            </p>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Swipeable memory cards. Replace images and captions as desired. -->
+                <div class="mt-5" data-reveal>
+                    <div class="section-kicker">
+                        Moments to treasure
+                    </div>
+
+                    <div class="memory-track" id="memoryTrack">
+
+                        <article class="memory-card">
+                            <img
+                                src="assets/images/footer-image.jpeg"
+                                alt="A couple holding hands"
+                            >
+                            <p>Every little moment</p>
+                        </article> 
+
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- -----------------------------------------------------
+             MAIN WEDDING DAY DETAILS
+             ----------------------------------------------------- -->
+        <section class="content-section day-section" id="wedding-day">
+            <div class="section-inner">
+
+                <img
+                    class="day-photo"
+                    data-reveal
+                    src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=500&q=85"
+                    alt="Elegant wedding flowers"
+                >
+
+                <div class="section-kicker" data-reveal>
+                    The beginning of forever
+                </div>
+
+                <h2 class="section-title" data-reveal>
+                    The Wedding Day
+                </h2>
+
+                <p class="body-copy" data-reveal>
+                    A special day of love, prayer, family, celebration and
+                    beautiful memories. We look forward to sharing it with you.
+                </p>
+
+                <div class="event-card" data-reveal="zoom-in">
+
+                    <h3 class="event-card-heading">
+                        Holy Matrimony
+                    </h3>
+
+                    <div class="detail-row">
+                        <div class="detail-label">Event</div>
+                        <div class="detail-value">
+                            Wedding Ceremony
+                        </div>
+                    </div>
+
+                    <div class="detail-row">
+                        <div class="detail-label">Couple</div>
+                        <div class="detail-value">
+                            Emmanuel Benjamin &amp; Peace Friday Gimbiya
+                        </div>
+                    </div>
+
+                    <div class="detail-row">
+                        <div class="detail-label">Date</div>
+                        <div class="detail-value">
+                            Saturday, 26th December 2026
+                        </div>
+                    </div>
+
+                    <div class="detail-row">
+                        <div class="detail-label">Time</div>
+                        <div class="detail-value">
+                            10:00 AM Prompt
+                        </div>
+                    </div>
+
+                    <div class="detail-row">
+                        <div class="detail-label">Venue</div>
+                        <div class="detail-value">
+                            ECWA Goodnews, Agban Kagoro, Kaduna State, Nigeria
+                        </div>
+                    </div>
+
+                    <div class="d-flex flex-wrap gap-2 mt-4">
+                        <a
+                            class="btn btn-purple"
+                            href="https://www.google.com/maps/search/?api=1&query=ECWA+Goodnews+Agban+Kagoro+Kaduna+State+Nigeria"
+                            target="_blank"
+                            rel="noopener"
+                        >
+                            Open in Maps ↗
+                        </a>
+
+                        <button
+                            class="btn btn-lilac"
+                            id="weddingCalendarButton"
+                            type="button"
+                        >
+                            Add Wedding to Calendar +
+                        </button>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- -----------------------------------------------------
+             SEND-FORTH PRAYER FOR MISS PEACE FRIDAY (GIMBIYA)
+             ----------------------------------------------------- -->
+        <section class="content-section prayer-section" id="send-forth">
+            <div class="section-inner">
+
+                <div class="floral-emblem" data-reveal>❧ ✦ ❧</div>
+
+                <div class="section-kicker mt-3" data-reveal>
+                    A moment of prayer and blessings
+                </div>
+
+                <h2 class="section-title" data-reveal>
+                    Send-forth Prayer
+                </h2>
+
+                <p class="body-copy" data-reveal>
+                    Before the wedding celebration, the family warmly invites
+                    you to join them in prayer and blessings for
+                    Miss. Peace Friday (Gimbiya).
+                </p>
+
+                <div class="prayer-card" data-reveal="zoom-in">
+
+                    <h3 class="event-card-heading">
+                        Send-forth Prayer for Peace
+                    </h3>
+
+                    <p class="prayer-intro">
+                        A special gathering to commit Peace and her new
+                        journey into God's loving hands.
+                    </p>
+
+                    <div class="detail-row">
+                        <div class="detail-label">Celebrant</div>
+                        <div class="detail-value">
+                            Miss. Peace Friday (Gimbiya)
+                        </div>
+                    </div>
+
+                    <div class="detail-row">
+                        <div class="detail-label">Event</div>
+                        <div class="detail-value">
+                            Send-forth Prayer
+                        </div>
+                    </div>
+
+                    <div class="detail-row">
+                        <div class="detail-label">Date</div>
+                        <div class="detail-value">
+                            Saturday, 19th December 2026
+                        </div>
+                    </div>
+
+                    <div class="detail-row">
+                        <div class="detail-label">Time</div>
+                        <div class="detail-value">
+                            12:00 PM Prompt
+                        </div>
+                    </div>
+
+                    <div class="detail-row">
+                        <div class="detail-label">Venue</div>
+                        <div class="detail-value">
+                            Family Compound, Nissi Village, Kaduna, Nigeria
+                        </div>
+                    </div>
+
+                    <div class="d-flex flex-wrap gap-2 mt-4">
+                        <a
+                            class="btn btn-purple"
+                            href="https://www.google.com/maps/search/?api=1&query=Nissi+Village+Kaduna+Nigeria"
+                            target="_blank"
+                            rel="noopener"
+                        >
+                            Open in Maps ↗
+                        </a>
+
+                        <button
+                            class="btn btn-lilac"
+                            id="prayerCalendarButton"
+                            type="button"
+                        >
+                            Add Prayer to Calendar +
+                        </button>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- -----------------------------------------------------
+             WEDDING COLOURS AND DRESS CODE
+             ----------------------------------------------------- -->
+        <section class="content-section dress-section" id="dress-code">
+            <div class="section-inner">
+
+                <div class="floral-emblem" data-reveal>❧ ✦ ❧</div>
+
+                <div class="section-kicker mt-3" data-reveal>
+                    Dress with elegance
+                </div>
+
+                <h2 class="section-title" data-reveal>
+                    Colours of the Day
+                </h2>
+
+                <p class="body-copy" data-reveal>
+                    We invite you to celebrate with us in our selected colours.
+                    A graceful blend of purple, lilac, white and black will
+                    make the day even more beautiful.
+                </p>
+
+                <div class="swatches" data-reveal>
+
+                    <button
+                        class="swatch-button active"
+                        type="button"
+                        data-note="A rich and elegant statement for traditional or contemporary outfits."
+                    >
+                        <span class="swatch-circle swatch-purple"></span>
+                        <span class="swatch-name">Purple</span>
+                        <span class="swatch-description">Royal &amp; elegant</span>
+                    </button>
+
+                    <button
+                        class="swatch-button"
+                        type="button"
+                        data-note="Soft lilac tones are perfect for flowing fabrics, gele and subtle accessories."
+                    >
+                        <span class="swatch-circle swatch-lilac"></span>
+                        <span class="swatch-name">Lilac</span>
+                        <span class="swatch-description">Soft &amp; graceful</span>
+                    </button>
+
+                    <button
+                        class="swatch-button"
+                        type="button"
+                        data-note="White brings a clean, timeless and celebratory touch to your outfit."
+                    >
+                        <span class="swatch-circle swatch-white"></span>
+                        <span class="swatch-name">White</span>
+                        <span class="swatch-description">Pure &amp; timeless</span>
+                    </button>
+
+                    <button
+                        class="swatch-button"
+                        type="button"
+                        data-note="Black adds a classic, polished and sophisticated finish."
+                    >
+                        <span class="swatch-circle swatch-black"></span>
+                        <span class="swatch-name">Black</span>
+                        <span class="swatch-description">Classic &amp; bold</span>
+                    </button>
+
+                </div>
+
+                <p
+                    class="swatch-note"
+                    id="swatchNote"
+                    aria-live="polite"
+                >
+                    A rich and elegant statement for traditional or contemporary outfits.
+                </p>
+
+            </div>
+        </section>
+
+        <!-- -----------------------------------------------------
+             RSVP FORM AND GUESTBOOK WISHES
+             ----------------------------------------------------- -->
+        <section class="content-section rsvp-section" id="rsvp">
+            <div class="section-inner">
+
+                <div class="eyebrow" data-reveal>
+                    We would love to celebrate with you
+                </div>
+
+                <h2 class="section-title" data-reveal>
+                    Kindly RSVP
+                </h2>
+
+                <p class="body-copy" data-reveal>
+                    Please let us know if you will be joining us. You may also
+                    leave a prayer, blessing or goodwill message for the couple.
+                </p>
+
+                <form class="rsvp-card" id="rsvpForm">
+
+                    <div class="mb-3">
+                        <label class="form-label" for="guestName">
+                            YOUR FULL NAME
+                        </label>
+
+                        <input
+                            class="form-control"
+                            id="guestName"
+                            name="guestName"
+                            type="text"
+                            placeholder="Enter your full name"
+                            maxlength="70"
+                            required
+                        >
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label" for="attendance">
+                            WILL YOU BE JOINING US?
+                        </label>
+
+                        <select
+                            class="form-select"
+                            id="attendance"
+                            name="attendance"
+                            required
+                        >
+                            <option value="Attending">Joyfully attending</option>
+                            <option value="Politely declines">Politely declines</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-3" id="guestCountWrapper">
+                        <label class="form-label" for="guestCount">
+                            NUMBER OF GUESTS (INCLUDING YOU)
+                        </label>
+
+                        <select
+                            class="form-select"
+                            id="guestCount"
+                            name="guestCount"
+                        >
+                            <option value="1">1 Guest</option>
+                            <option value="2">2 Guests</option>
+                            <option value="3">3 Guests</option>
+                            <option value="4">4 Guests</option>
+                            <option value="5">5 Guests</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label" for="wishMessage">
+                            PRAYER OR GOODWILL MESSAGE (OPTIONAL)
+                        </label>
+
+                        <textarea
+                            class="form-control"
+                            id="wishMessage"
+                            name="wishMessage"
+                            rows="3"
+                            maxlength="240"
+                            placeholder="Share a blessing or lovely wish for the couple..."
+                        ></textarea>
+                    </div>
+
+                    <button class="btn btn-purple w-100" type="submit">
+                        Send My Response ♥
+                    </button>
+
+                    <p class="small text-secondary mt-3 mb-0">
+                        RSVP preview: responses appear in this browser session.
+                        Connect a backend or form service to collect responses
+                        from guests online.
+                    </p>
+
+                    <div
+                        class="small mt-2"
+                        id="formFeedback"
+                        role="status"
+                        aria-live="polite"
+                    ></div>
+
+                </form>
+
+                <!-- New goodwill messages appear in this guestbook area. -->
+                <div class="guestbook" id="guestbook">
+                    <div class="eyebrow">Words from the heart</div>
+
+                    <h3 class="serif fs-2 mt-1">
+                        Guestbook Wishes
+                    </h3>
+
+                    <div id="wishList">
+                        <div class="wish-item">
+                            <strong>Family &amp; Friends</strong>
+                            <p>
+                                May your home be filled with God's grace,
+                                lasting peace, joy and abundant love.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- =========================================================
+         FOOTER
+         ========================================================= -->
+    <footer class="site-footer">
+        <div class="script">
+            Emmanuel &amp; Peace
+        </div>
+
+        <small>
+            WITH LOVE AND GRATITUDE — 26 DECEMBER 2026
+        </small>
+
+        <div class="mt-3">✦</div>
+    </footer>
+
+    <!-- =========================================================
+         BOOTSTRAP 5 BUNDLE JS (CDN)
+         ========================================================= -->
+    <script
+        src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+        crossorigin="anonymous"
+    ></script>
+
+    <!-- =========================================================
+         CUSTOM VANILLA JAVASCRIPT
+         ========================================================= -->
+    <script src="./main.js" defer></script>
+
+</body>
+</html>
